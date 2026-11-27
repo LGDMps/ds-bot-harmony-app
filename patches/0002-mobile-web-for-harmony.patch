@@ -208,12 +208,12 @@ index 51099810d..dc3f33ebf 100644
            <TextInput value={link} onChangeText={setLink} placeholder="dsbot://pair?…" placeholderTextColor={p.ink3} autoCapitalize="none" autoCorrect={false}
              returnKeyType="go" onSubmitEditing={() => { if (link.trim() !== '') void pair(link) }}
 diff --git a/mobile/src/screens/PairCamera.web.tsx b/mobile/src/screens/PairCamera.web.tsx
-index 5fce7f084..aaad9723a 100644
+index 5fce7f084..b0842c8f4 100644
 --- a/mobile/src/screens/PairCamera.web.tsx
 +++ b/mobile/src/screens/PairCamera.web.tsx
 @@ -1 +1,105 @@
 -export function PairCamera(_props: { busy: boolean; onScan: (uri: string) => void }) { return null }
-+import { useEffect, useRef, useState } from 'react'
++import { useEffect, useRef, useState, type ComponentRef } from 'react'
 +import jsQR from 'jsqr'
 +import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native'
 +import { t } from '../ui/i18n.ts'
@@ -226,7 +226,7 @@ index 5fce7f084..aaad9723a 100644
 +
 +export function PairCamera({ busy, onScan }: { busy: boolean; onScan: (uri: string) => void }) {
 +  const { p } = useTheme()
-+  const holder = useRef<View>(null)
++  const holder = useRef<ComponentRef<typeof View>>(null)
 +  const onScanRef = useRef(onScan)
 +  onScanRef.current = onScan
 +  const scanned = useRef(false)
@@ -319,26 +319,66 @@ index 5fce7f084..aaad9723a 100644
 +
 +
 diff --git a/mobile/src/screens/chat/composer.tsx b/mobile/src/screens/chat/composer.tsx
-index 7528022de..c3642edad 100644
+index 7528022de..0be0256ca 100644
 --- a/mobile/src/screens/chat/composer.tsx
 +++ b/mobile/src/screens/chat/composer.tsx
-@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics'
+@@ -1,8 +1,8 @@
+ import * as Haptics from 'expo-haptics'
  import * as ImagePicker from 'expo-image-picker'
  import { manipulateAsync, SaveFormat } from 'expo-image-manipulator'
- import { useState } from 'react'
+-import { useState } from 'react'
 -import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
++import { useLayoutEffect, useRef, useState, type ComponentRef } from 'react'
 +import { ActivityIndicator, Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
  import { useSafeAreaInsets } from 'react-native-safe-area-context'
  import { noteInput } from '../../ui/avatar/host.ts'
  import { t } from '../../ui/i18n.ts'
-@@ -119,6 +119,8 @@ const styles = StyleSheet.create({
+@@ -38,6 +38,28 @@ export function Composer({ chatKey, name, running, canStop, canAttach, sends, on
+   const [photos, setPhotos] = useState<Photo[]>([])
+   const [preparing, setPreparing] = useState(false)
+   const [pickError, setPickError] = useState<string | null>(null)
++  // A web textarea keeps the rows it was created with, so it stays one line high
++  // however much is typed. Measure it instead: it grows a line at a time and the
++  // shared maxHeight stops it at five, where it scrolls like the native field.
++  const inputRef = useRef<ComponentRef<typeof TextInput>>(null)
++  useLayoutEffect(() => {
++    if (Platform.OS !== 'web') return
++    const grow = () => {
++      const node = inputRef.current as unknown as HTMLTextAreaElement | null
++      if (node === null) return
++      // A textarea defaults to two rows, so `height: auto` would start the field
++      // two lines tall.
++      node.rows = 1
++      // Reset first: scrollHeight never reports less than the current height, so
++      // the field would not shrink back when text is deleted.
++      node.style.height = 'auto'
++      node.style.height = `${node.scrollHeight}px`
++    }
++    grow()
++    // The field is narrower on the cover screen, so the same draft wraps more.
++    window.addEventListener('resize', grow)
++    return () => window.removeEventListener('resize', grow)
++  }, [text])
+   // Float above the home indicator (iOS) or the gesture bar (Android, drawn edge to
+   // edge). The matching negative keyboardVerticalOffset in ChatView keeps the card
+   // hugging the keyboard.
+@@ -94,7 +116,7 @@ export function Composer({ chatKey, name, running, canStop, canAttach, sends, on
+               <PlusIcon size={20} color={p.ink2} />
+             </Pressable>
+           ) : null}
+-          <TextInput value={text} onChangeText={next => { noteInput(); changeText(next) }} placeholder={t('Message {name}', { name })} placeholderTextColor={p.ink3}
++          <TextInput ref={inputRef} value={text} onChangeText={next => { noteInput(); changeText(next) }} placeholder={t('Message {name}', { name })} placeholderTextColor={p.ink3}
+             multiline {...submitProps(sends)} onKeyPress={enterHandler(sends, send)} onSubmitEditing={sends ? send : undefined}
+             style={[styles.input, { color: p.ink, paddingLeft: canAttach ? 2 : 6 }]} accessibilityLabel={t('Message {name}', { name })} />
+           {running && canStop && !ready
+@@ -119,6 +141,8 @@ const styles = StyleSheet.create({
    photo: { width: 64, height: 64, borderRadius: 12 },
    unpick: { position: 'absolute', top: -5, right: -5, width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
    attach: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
 -  input: { flex: 1, fontSize: 16, lineHeight: 22, paddingTop: 7, paddingBottom: 7, paddingRight: 6, maxHeight: 130 },
-+  // On web the textarea defaults to two rows; pin it to one line so it matches
-+  // the native composer (22px line + 7px top and bottom).
-+  input: { flex: 1, fontSize: 16, lineHeight: 22, paddingTop: 7, paddingBottom: 7, paddingRight: 6, maxHeight: 130, ...(Platform.OS === 'web' ? { height: 36 } : {}) },
++  // The field is measured by Composer on web. maxHeight is what stops it at five
++  // lines (22px each) before it scrolls; the padding sits inside those five.
++  input: { flex: 1, fontSize: 16, lineHeight: 22, paddingTop: 7, paddingBottom: 7, paddingRight: 6, maxHeight: 22 * 5 + 7 * 2 },
    send: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
  })
 diff --git a/mobile/src/team/gate.web.ts b/mobile/src/team/gate.web.ts

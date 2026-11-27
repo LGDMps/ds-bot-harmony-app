@@ -32,7 +32,7 @@ ArkWeb 把 `dsbot:` 当成私有协议，`new URL()` 解析出来的 `host` 是�
 - **状态栏配色**：`useNativeBackground` 把页面背景色推给外壳，不再靠截图像素猜。
 - **相机**：`PairCamera.web.tsx` 用 `getUserMedia` + `jsqr` 逐帧解码，相机不可用时回退到外壳的 Scan Kit。
 - **设备名**：配对时上报真实设备名，而不是 `Web browser`。
-- **输入框**：`composer.tsx` 把 `textarea` 固定成 36px（22 行高 + 上下各 7px），长文本在框内滚动，和原生一致。
+- **输入框**：web 的 `textarea` 默认两行、且不会随内容长高。`composer.tsx` 改为测量高度：随内容一行行长高，到 5 行（22px × 5，加 上下各 7px）为止，再多就在框内滚动，和安卓端一致；折叠/展开换了宽度后会重新测量。
 
 ## 0003-mobile-add-jsqr.patch
 
