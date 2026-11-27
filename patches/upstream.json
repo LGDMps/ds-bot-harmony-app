@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Fei-Craft/DS-Bot.git",
+  "version": "0.4.0",
+  "commit": "7963e66a74f40d23daa288a76cdca72b34e39561",
+  "patches": [
+    "0001-link-arkweb-pairing.patch",
+    "0002-mobile-web-for-harmony.patch",
+    "0003-mobile-add-jsqr.patch"
+  ]
+}

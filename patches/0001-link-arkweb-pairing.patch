@@ -1,0 +1,18 @@
+diff --git a/link/src/pairing.ts b/link/src/pairing.ts
+index 3f4c0c650..d131a06a5 100644
+--- a/link/src/pairing.ts
++++ b/link/src/pairing.ts
+@@ -76,7 +76,12 @@ export function pairingUri(offer: PairingOffer): string {
+ 
+ export function parsePairingUri(uri: string): PairingOffer {
+   const url = new URL(uri)
+-  if (url.protocol !== PAIRING_SCHEME || url.host !== 'pair' || url.searchParams.get('v') !== '1') {
++  // Some WebView URL implementations (for example ArkWeb) treat "dsbot:" as an
++  // opaque scheme: host stays empty and "//pair" ends up in the path.
++  const host = url.host !== ''
++    ? url.host
++    : url.pathname.split('/').filter((part: string) => part !== '')[0] ?? ''
++  if (url.protocol !== PAIRING_SCHEME || host !== 'pair' || url.searchParams.get('v') !== '1') {
+     throw new Error('This is not a DS Bot pairing code.')
+   }
+   const field = (name: string): string => {

@@ -1,0 +1,10 @@
+# The patch series must stay byte-exact; CRLF conversion would break `git apply`.
+*.patch -text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

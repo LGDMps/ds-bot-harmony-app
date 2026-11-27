@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "reason_for_camera",
+      "value": "扫描电脑上显示的配对二维码。"
+    },
+    {
+      "name": "ok",
+      "value": "确定"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    }
+  ]
+}

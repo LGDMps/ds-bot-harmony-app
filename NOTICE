@@ -1,0 +1,43 @@
+DS Bot HarmonyOS shell
+Copyright 2026 the DS Bot HarmonyOS shell contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+==============================================================================
+This is an unofficial port
+==============================================================================
+
+This repository is not affiliated with, endorsed by or supported by DeepSeek or
+by the DS Bot project. "DeepSeek" and "DS Bot" name other products; the names
+are used here only to say what this port talks to.
+
+==============================================================================
+Third-party code in this repository
+==============================================================================
+
+DS Bot (https://github.com/Fei-Craft/DS-Bot)
+Apache License 2.0, Copyright 2026 Fei2411 and the DS Bot contributors
+
+  - patches/ contains modified portions of the DS Bot source at commit
+    7963e66a74f40d23daa288a76cdca72b34e39561 (version 0.4.0). The patch files
+    carry upstream context lines and the changed hunks. The build applies them
+    to a checkout of that commit; the result stays under the Apache License 2.0
+    and this notice applies to it.
+  - harmony/AppScope/resources/base/media/background.png, foreground.png,
+    startIcon.png and the layered image profile are derived from the DS Bot
+    Android app icon.
+
+The DS Bot mobile app itself builds on DeepSeek Harness
+(https://github.com/deepseek-ai/deepseek-harness), MIT License,
+Copyright (c) 2026 DeepSeek. That code is not redistributed here; it comes in
+with the upstream checkout that the build instructions fetch.
+
+==============================================================================
+Dependencies added by this project
+==============================================================================
+
+jsqr (https://github.com/cozmo/jsQR)
+Apache License 2.0, Copyright (c) 2016 Cosmo Wolfe
+
+  - Added to mobile/package.json by patches/0003-mobile-add-jsqr.patch for the
+    in-page camera preview on the pairing screen.

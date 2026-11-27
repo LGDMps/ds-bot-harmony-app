@@ -1,0 +1,35 @@
+# HarmonyOS build output
+harmony/**/build/
+harmony/.hvigor/
+harmony/oh_modules/
+harmony/.preview/
+harmony/.appanalyzer/
+harmony/oh-package-lock.json5.bak
+
+# Generated web bundle (scripts/pack-web.mjs writes it)
+harmony/entry/src/main/resources/rawfile/web/
+
+# Local signing material. Never commit a certificate or its password.
+harmony/.sign/
+harmony/local.properties
+*.p12
+*.p7b
+*.cer
+*.csr
+*.keystore
+*.jks
+
+# IDE
+harmony/.idea/
+*.iml
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Upstream checkout made by scripts/fetch-upstream.mjs
+.upstream/
+
+# OS
+.DS_Store
+Thumbs.db

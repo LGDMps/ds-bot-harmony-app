@@ -1,0 +1,37 @@
+diff --git a/mobile/package-lock.json b/mobile/package-lock.json
+index fe966f86e..5ed75d461 100644
+--- a/mobile/package-lock.json
++++ b/mobile/package-lock.json
+@@ -28,6 +28,7 @@
+         "expo-sharing": "~58.0.23",
+         "expo-status-bar": "~58.0.4",
+         "expo-system-ui": "~58.0.6",
++        "jsqr": "^1.4.0",
+         "marked": "18.1.1",
+         "react": "19.3.0",
+         "react-dom": "19.3.0",
+@@ -4923,6 +4924,12 @@
+         "node": ">=6"
+       }
+     },
++    "node_modules/jsqr": {
++      "version": "1.4.0",
++      "resolved": "https://registry.npmmirror.com/jsqr/-/jsqr-1.4.0.tgz",
++      "integrity": "sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==",
++      "license": "Apache-2.0"
++    },
+     "node_modules/kleur": {
+       "version": "3.0.3",
+       "resolved": "https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz",
+diff --git a/mobile/package.json b/mobile/package.json
+index 3fad8a58c..4deefcfcf 100644
+--- a/mobile/package.json
++++ b/mobile/package.json
+@@ -22,6 +22,7 @@
+     "expo-sharing": "~58.0.23",
+     "expo-status-bar": "~58.0.4",
+     "expo-system-ui": "~58.0.6",
++    "jsqr": "^1.4.0",
+     "marked": "18.1.1",
+     "react": "19.3.0",
+     "react-dom": "19.3.0",
