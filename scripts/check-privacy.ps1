@@ -17,9 +17,9 @@ $patterns = @(
 )
 
 # Build output, dependencies, signing material and the generated web bundle are
-# never published, so they are not scanned.
+# never published, so they are not scanned. docs/history holds unpublished personal notes.
 $files = Get-ChildItem -LiteralPath $Root -Recurse -File -Force | Where-Object {
-  $_.FullName -notmatch '\\(\.git|build|\.hvigor|oh_modules|node_modules|\.idea|\.sign|\.upstream)\\' -and
+  $_.FullName -notmatch '\\(\.git|build|\.hvigor|oh_modules|node_modules|\.idea|\.sign|\.upstream|history)\\' -and
   $_.FullName -notmatch '\\rawfile\\web\\'
 }
 
