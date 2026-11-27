@@ -33,3 +33,6 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Personal working notes, kept out of the published tree
+docs/history/
