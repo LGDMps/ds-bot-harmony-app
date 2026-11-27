@@ -110,6 +110,12 @@ hdc install -r entry\build\default\outputs\default\entry-default-signed.hap
 
 Issue 和 PR 都欢迎。改 `patches/` 里的补丁而不是直接改 `.upstream/`，否则重新拉取时会被覆盖。
 
+提交前跑一次隐私自查，它会扫出本机绝对路径、证书密码、令牌、内网地址和手机号：
+
+```sh
+pwsh -File scripts/check-privacy.ps1
+```
+
 ## 许可证
 
 Apache License 2.0，见 [LICENSE](LICENSE)。上游 DS Bot、图标的来源和新增依赖的归属见 [NOTICE](NOTICE)。

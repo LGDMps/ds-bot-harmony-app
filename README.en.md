@@ -46,7 +46,7 @@ hdc install -r entry\build\default\outputs\default\entry-default-signed.hap
 
 ## Side-loading
 
-HarmonyOS refuses unsigned apps. DevEco's automatic signing issues a debug certificate bound to the device UDID: about 14 days without a real-name developer account, about 180 days with one. When it expires the system blocks the app; re-sign and install over it.
+HarmonyOS refuses unsigned apps. DevEco's automatic signing issues a debug certificate bound to the device's UDID — about 14 days without a real-name developer account, about 180 days with one. When it expires the system blocks the app; re-sign and install over it.
 
 Keep the bundle name (`io.github.lgdmps.dsbotharmony`) and your `.p12` stable and an overwrite install keeps the pairing, so you do not have to scan the QR code again. `.p12`, `.p7b` and `harmony/.sign/` are gitignored — back them up yourself.
 
@@ -59,6 +59,16 @@ The cover screen on foldables is allow-listed; turn on "外屏应用调试" in D
 - **Not published.** No app filing, no release certificate, no AppGallery review.
 - **Web debugging is always on.** `setWebDebuggingAccess(true)` is hardcoded and must be removed before any release.
 - Verified on one device model only.
+
+## Contributing
+
+Issues and pull requests are welcome. Change the patches under `patches/`, not `.upstream/`, or the next fetch overwrites your work.
+
+Run the privacy check before you commit; it looks for machine paths, certificate passwords, tokens, private addresses and phone numbers:
+
+```sh
+pwsh -File scripts/check-privacy.ps1
+```
 
 ## License
 
